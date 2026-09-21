@@ -18,6 +18,7 @@ import { type TimeFormat, formatDuration, formatRelativeTime } from '../utils/da
 import type { PrintQueueItem, Permission } from '../api/client';
 import { Button } from './Button';
 import { ColorSubstitutionNotes } from './ColorSubstitutionNotes';
+import { PsiJobStrip } from '../custom/psi'; // PSI-SEAM
 import { queueItemDisplayName } from '../utils/queueItemName';
 
 const STATUS_CONFIG = {
@@ -166,6 +167,8 @@ export function CompactHistoryRow({
 
       {/* Printed with a spool of another colour than the file asks for (#3279). */}
       <ColorSubstitutionNotes substitutions={item.color_substitutions} t={t} className="mt-1 ml-[3.25rem] text-xs" />
+      {/* PSI-SEAM */}
+      <PsiJobStrip entity="queue" id={item.id} variant="compact" className="mt-1 ml-[3.25rem]" />
 
       {/* Error message — only rendered on failed/skipped rows. */}
       {showErrorMessage && (

@@ -89,6 +89,7 @@ import { PurgeArchivesModal } from '../components/PurgeArchivesModal';
 import { MergeDuplicatesModal } from '../components/MergeDuplicatesModal';
 import { ConfirmModal } from '../components/ConfirmModal';
 import { EditArchiveModal, FAILURE_REASON_KEYS } from '../components/EditArchiveModal';
+import { PsiJobStrip } from '../custom/psi'; // PSI-SEAM
 import { PrintLogModal } from '../components/PrintLogModal';
 import { ColumnConfigModal, type ColumnConfig } from '../components/ColumnConfigModal';
 import { ContextMenu, type ContextMenuItem } from '../components/ContextMenu';
@@ -133,6 +134,7 @@ const LOG_COLUMN_LABEL_KEYS: Record<string, string> = {
   print_name: 'archives.log.printName',
   printer: 'archives.log.printer',
   user: 'archives.log.user',
+  psi: 'psi.strip.label', // PSI-SEAM: slicer user, PSI/private and cost of each run
   status: 'archives.log.status',
   duration: 'archives.log.duration',
   completed_at: 'archives.log.completedAt',
@@ -153,6 +155,7 @@ const DEFAULT_LOG_COLUMNS: Array<{ id: string; visible: boolean }> = [
   { id: 'print_name', visible: true },
   { id: 'printer', visible: true },
   { id: 'user', visible: true },
+  { id: 'psi', visible: true }, // PSI-SEAM
   { id: 'status', visible: true },
   { id: 'duration', visible: true },
   { id: 'filament', visible: true },
@@ -1494,6 +1497,9 @@ function ArchiveCard({
           </div>
         )}
 
+        {/* PSI-SEAM: user, PSI/private, note */}
+        <PsiJobStrip entity="archive" id={archive.id} className="mb-3" />
+
         {/* Spacer to push content to bottom */}
         <div className="flex-1" />
 
@@ -2621,6 +2627,8 @@ function ArchiveListRow({
               </Link>
             )}
           </div>
+          {/* PSI-SEAM */}
+          <PsiJobStrip entity="archive" id={archive.id} variant="compact" className="mt-0.5" />
           {(archive.filament_type || archive.sliced_for_model) && (
             <div className="flex items-center gap-1.5 mt-0.5">
               {archive.sliced_for_model && (
@@ -3598,6 +3606,9 @@ export function ArchivesPage() {
               {entry.cost != null ? `${currency}${entry.cost.toFixed(2)}` : '—'}
             </span>
           );
+        // PSI-SEAM: the run as the PSI accounting counts it (read-only)
+        case 'psi':
+          return <PsiJobStrip entity="run" id={entry.id} variant="readonly" />;
         case 'energy':
           // Written by the energy background task after the row itself, so a
           // just-finished print shows "—" for a moment. That is accurate: the

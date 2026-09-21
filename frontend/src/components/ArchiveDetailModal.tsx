@@ -28,6 +28,7 @@ import type { PrintLogEntry } from '../api/client';
 import type { PlateMetadata } from '../types/plates';
 import { Button } from './Button';
 import { Card, CardContent } from './Card';
+import { PsiJobStrip } from '../custom/psi'; // PSI-SEAM
 import { ConfirmModal } from './ConfirmModal';
 import { ConfirmOutcomeDialog } from './ConfirmOutcomeDialog';
 import { ContextMenu, type ContextMenuItem } from './ContextMenu';
@@ -393,6 +394,8 @@ export function ArchiveDetailModal({ archiveId, onClose }: { archiveId: number; 
             )}
             {estimate && <Chip>{t('archivePage.estimate', { value: estimate })}</Chip>}
           </div>
+          {/* PSI-SEAM: user, PSI/private and cost of the archive (its note is shown below) */}
+          <PsiJobStrip entity="archive" id={archive.id} variant="compact" showNote={false} />
           {archive.notes && (
             <div className="flex gap-2 text-sm text-bambu-gray-light bg-bambu-dark rounded-lg p-3">
               <StickyNote className="w-4 h-4 shrink-0 mt-0.5 text-bambu-gray" />
@@ -1103,6 +1106,9 @@ function RunRow({
                 <dd className="text-white">{run.created_by_username}</dd>
               </>
             )}
+            {/* PSI-SEAM: this run as the PSI accounting counts it (cost is in the row above) */}
+            <dt className="text-bambu-gray">{t('psi.strip.label')}</dt>
+            <dd><PsiJobStrip entity="run" id={run.id} variant="readonly" showCost={false} /></dd>
             <dt className="text-bambu-gray">{t('archivePage.printNote')}</dt>
             <dd className="text-white">
               {editingNote ? (

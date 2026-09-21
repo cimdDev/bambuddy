@@ -66,6 +66,7 @@ import {
 } from '../utils/projectFileProgress';
 import { NumberInput } from '../components/NumberInput';
 import { useUiSettings } from '../hooks/useUiSettings';
+import { PsiJobStrip } from '../custom/psi'; // PSI-SEAM
 
 function formatFilament(grams: number): string {
   if (grams >= 1000) {
@@ -1323,6 +1324,8 @@ export function ProjectDetailPage() {
                                 }`}>
                                   {file.file_type.toUpperCase()}
                                 </span>
+                                {/* PSI-SEAM */}
+                                <PsiJobStrip entity="library" id={file.id} variant="compact" className="mt-1" />
                               </div>
 
                               {/* Per-file print status (#1897) */}

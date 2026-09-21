@@ -19,6 +19,7 @@ import { isSlicedLibraryFile } from '../../utils/libraryFiles';
 import { ContextMenu, type ContextMenuItem } from '../ContextMenu';
 import type { VariantMemberActions } from './variantTypes';
 import type { VariantGroupActions } from './useVariantGroupActions';
+import { PsiJobStrip } from '../../custom/psi'; // PSI-SEAM
 
 // One version of a group: printer model, print time, filament, a hint where
 // it lives when that is not the folder on screen, and the actions a plain
@@ -145,6 +146,8 @@ export function VariantMemberLine({
         <div className="truncate" title={name}>
           {name}
         </div>
+        {/* PSI-SEAM: each version has its own user, PSI/private, cost and note */}
+        <PsiJobStrip entity="library" id={file.id} variant="compact" className="mt-1" />
       </div>
       <button
         type="button"

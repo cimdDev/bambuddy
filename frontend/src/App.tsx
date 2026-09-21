@@ -16,6 +16,7 @@ import { SpoolBuddyLayout } from './components/spoolbuddy/SpoolBuddyLayout';
 import { PageLoading } from './components/PageLoading';
 import { AuthRetrying } from './components/AuthRetrying';
 import { lazyPage } from './utils/lazyPage';
+import { PSI_ACCOUNTING_PERMISSION, PsiAccountingPage } from './custom/psi/app'; // PSI-SEAM
 
 // Every page loads as its own file when first opened (#3175).
 const PrintersPage = lazyPage(() => import('./pages/PrintersPage'), 'PrintersPage');
@@ -253,6 +254,8 @@ function App() {
                   <Route path="pipelines/runs" element={<Navigate to="/queue?tab=pipelines" replace />} />
                   <Route path="stats" element={<StatsPage />} />
                   <Route path="profiles" element={<ProfilesPage />} />
+                  {/* PSI-SEAM: PSI accounting page */}
+                  <Route path="psi" element={<PermissionRoute permission={PSI_ACCOUNTING_PERMISSION}><PsiAccountingPage /></PermissionRoute>} />
                   <Route path="finance" element={<PermissionRoute permission="cost_centers:read_own"><FinancePage /></PermissionRoute>} />
                   <Route path="maintenance" element={<MaintenancePage />} />
                   <Route path="projects" element={<ProjectsPage />} />

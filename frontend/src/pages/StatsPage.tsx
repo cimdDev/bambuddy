@@ -48,6 +48,7 @@ import { parseUTCDate, formatDuration } from '../utils/date';
 import { MetricToggle, type Metric } from '../components/MetricToggle';
 import { useUiSettings } from '../hooks/useUiSettings';
 import { computeDateRange, localDate, type TimeframePreset } from '../utils/statsDateRange';
+import { psiSplitStatsWidgets, psiStatsWidgets } from '../custom/psi'; // PSI-SEAM
 
 // Timeframe types and helpers
 
@@ -1203,7 +1204,11 @@ export function StatsPage() {
       component: <MaterialNumberStats currency={currency} dateFrom={effectiveDateRange.dateFrom} dateTo={effectiveDateRange.dateTo} />,
       defaultSize: 2,
     }] as DashboardWidget[])),
+    // PSI-SEAM: PSI vs. private widgets, same period and user filter
+    ...psiStatsWidgets({ dateFrom: effectiveDateRange.dateFrom, dateTo: effectiveDateRange.dateTo, createdById: createdByIdParam, currency, printerNames: printerMap }),
   ];
+  // PSI-SEAM: activity and printer charts split into PSI (green) and private (blue)
+  psiSplitStatsWidgets(widgets, { dateFrom: effectiveDateRange.dateFrom, dateTo: effectiveDateRange.dateTo, createdById: createdByIdParam, printerNames: printerMap });
 
   return (
     <div className="p-4 md:p-8">

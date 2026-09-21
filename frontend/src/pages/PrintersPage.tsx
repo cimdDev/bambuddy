@@ -211,6 +211,7 @@ import { HMSErrorModal, filterKnownHMSErrors, isSevereHMSError } from '../compon
 import { AiDetectionModal } from '../components/AiDetectionModal';
 import { aiDetectionClass, OCTOEVERYWHERE_USAGE_LIMIT, type AiDetection } from '../utils/aiDetection';
 import { PrinterQueueWidget } from '../components/PrinterQueueWidget';
+import { PsiPrinterJobStrip } from '../custom/psi'; // PSI-SEAM
 import { PrinterHASensorRow } from '../components/PrinterHASensorRow';
 import { AMSHistoryModal } from '../components/AMSHistoryModal';
 import { AmsBackupModal } from '../components/AmsBackupModal';
@@ -5174,6 +5175,10 @@ function PrinterCard({
                         </span>
                       )}
                     </div>
+                    {/* PSI-SEAM: running job's user, PSI/private, cost (read-only: the card is one click target) */}
+                    {isActiveCompactPrint && (
+                      <PsiPrinterJobStrip queueItemId={printingQueueItems?.[0]?.id} archiveId={activeArchiveId} variant="readonly" className="mt-1.5" />
+                    )}
                   </>
                 );
               })()
@@ -5342,6 +5347,10 @@ function PrinterCard({
                           </div>
                         </div>
                       </div>
+                      {/* PSI-SEAM: running job's user, PSI/private, note */}
+                      {isActivePrint && (
+                        <PsiPrinterJobStrip queueItemId={printingQueueItems?.[0]?.id} archiveId={activeArchiveId} className="mt-2" />
+                      )}
                       <PrinterQueueWidget
                         printerId={printer.id}
                         printerModel={printer.model}

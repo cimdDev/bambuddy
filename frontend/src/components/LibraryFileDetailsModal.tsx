@@ -5,6 +5,7 @@ import { X, Save, Link, Camera, Trash2, Loader2, Plus, ExternalLink, StickyNote 
 import { api } from '../api/client';
 import type { LibraryFileListItem } from '../api/client';
 import { Button } from './Button';
+import { PsiJobStrip } from '../custom/psi'; // PSI-SEAM
 import { PhotoGalleryModal } from './PhotoGalleryModal';
 import { useToast } from '../contexts/ToastContext';
 import { useAuth } from '../contexts/AuthContext';
@@ -219,6 +220,9 @@ export function LibraryFileDetailsModal({ file, canEdit, onClose }: LibraryFileD
               </div>
             ))}
           </dl>
+
+          {/* PSI-SEAM: user, PSI/private and estimated cost (the note is edited below) */}
+          <PsiJobStrip entity="library" id={file.id} variant="compact" showNote={false} />
 
           {/* Notes */}
           <div>

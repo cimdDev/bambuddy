@@ -97,6 +97,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { QueueStatsBar } from '../components/QueueStatsBar';
 import { CompactHistoryRow } from '../components/CompactHistoryRow';
 import { ColorSubstitutionNotes } from '../components/ColorSubstitutionNotes';
+import { PsiJobStrip } from '../custom/psi'; // PSI-SEAM
 import { QueueTimelineView } from '../components/QueueTimelineView';
 import { compareQueueOrder } from '../utils/queueOrder';
 import { BatchOrdersView } from '../components/BatchOrdersView';
@@ -1170,6 +1171,9 @@ function SortableQueueItem({
               );
             })()}
           </div>
+
+          {/* PSI-SEAM: user, PSI/private, note */}
+          <PsiJobStrip entity="queue" id={item.id} className="mt-2" />
 
           {/* Progress bar for printing items - TODO: integrate with WebSocket */}
           {isPrinting && status && (() => {

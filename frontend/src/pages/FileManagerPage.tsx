@@ -88,6 +88,7 @@ import { useToast } from '../contexts/ToastContext';
 import { usePageFileDrop } from '../hooks/usePageFileDrop';
 import { useAuth } from '../contexts/AuthContext';
 import { formatDuration, formatDate } from '../utils/date';
+import { PsiJobStrip } from '../custom/psi'; // PSI-SEAM
 import { formatFileSize } from '../utils/file';
 import { assignableProjects } from '../utils/projectTree';
 import { openInSlicer, resolveDesktopSlicer, type SlicerType } from '../utils/slicer';
@@ -1475,6 +1476,8 @@ function FileCard({ file, isSelected, isHighlighted, onSelect, onDelete, onDownl
             {file.created_by_username}
           </div>
         )}
+        {/* PSI-SEAM: user, PSI/private, note */}
+        <PsiJobStrip entity="library" id={file.id} className="mt-1.5" />
         {/* #2680: last-modified date, toggled from the toolbar. Uses the real
             on-disk mtime when known, else the DB created_at. */}
         {showModified && (
@@ -1774,6 +1777,8 @@ function ColumnFileRow({ file, isSelected, isHighlighted, isFocused, showModifie
             </span>
           )}
         </div>
+        {/* PSI-SEAM */}
+        <PsiJobStrip entity="library" id={file.id} variant="compact" className="mt-1" />
       </div>
       {/* Same strip as the list row. Hover-revealed with a mouse, always there
           without one (#2865) and on the focused / selected row so the keyboard
@@ -4346,6 +4351,8 @@ export function FileManagerPage() {
                             </span>
                           )}
                         </div>
+                        {/* PSI-SEAM */}
+                        <PsiJobStrip entity="library" id={file.id} variant="compact" className="mt-0.5" />
                         {/* #2680: last-modified date under the name, toggled from
                             the toolbar. Real on-disk mtime when known, else created_at. */}
                         {showModified && (
