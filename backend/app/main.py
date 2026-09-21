@@ -13279,6 +13279,11 @@ async def lifespan(app: FastAPI):
 
     await init_db()
 
+    # PSI-SEAM: custom schema + background work. docs/custom-features/SOP.md
+    from backend.app.custom import startup as psi_custom_startup
+
+    await psi_custom_startup()
+
     # Browser download tokens expire after five minutes. Remove abandoned
     # prepared ZIPs at startup as well as before each new preparation so a
     # quiet appliance cannot retain an unusable bundle indefinitely.
@@ -14481,6 +14486,11 @@ app.include_router(spoolbuddy.router, prefix=app_settings.api_prefix)
 # MCP endpoint (#3818). Answers 404 until the mcp_enabled setting is on. Added
 # here so it comes before the SPA catch-all route at the end of this module.
 install_mcp_endpoint(app)
+
+# PSI-SEAM: custom routes + ORM hooks, before the SPA catch-all. docs/custom-features/SOP.md
+from backend.app.custom import install as psi_custom_install  # noqa: E402
+
+psi_custom_install(app)
 
 
 # Serve static files (React build)
