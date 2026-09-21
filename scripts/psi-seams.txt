@@ -1,0 +1,19 @@
+# The complete list of upstream files the PSI layer is allowed to modify.
+# Every change in them must be an insertion marked PSI-SEAM (see
+# docs/custom-features/SOP.md, "Seams"). scripts/psi-guard.sh enforces this.
+#
+# path                                              what the seam does
+backend/app/main.py                               # install() routes+hooks; startup() in lifespan
+frontend/src/pages/ArchivesPage.tsx               # strip on archive card + list row; PSI column in the print log
+frontend/src/components/ArchiveDetailModal.tsx    # strip for the archive and for each of its runs
+frontend/src/pages/QueuePage.tsx                  # strip on queue card (pending/printing)
+frontend/src/components/CompactHistoryRow.tsx     # strip on queue history row
+frontend/src/pages/PrintersPage.tsx               # strip for the running job on the printer card (expanded + compact)
+frontend/src/components/PrinterQueueWidget.tsx    # read-only strip for "next in queue"
+frontend/src/pages/FileManagerPage.tsx            # strip on file card, list row and columns row
+frontend/src/components/fileManager/VariantMemberLine.tsx  # strip on each version of a version group (card, list, columns)
+frontend/src/components/LibraryFileDetailsModal.tsx  # strip in the file details
+frontend/src/pages/ProjectDetailPage.tsx          # strip on the project's file rows
+frontend/src/pages/StatsPage.tsx                  # PSI widgets + activity/printer charts split PSI/private
+frontend/src/App.tsx                              # /psi route + sidebar entry (registered from custom/psi/app)
+frontend/src/components/Layout.tsx                # sidebar entry gated on psi_accounting:read
