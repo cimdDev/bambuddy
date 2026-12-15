@@ -10,6 +10,9 @@
 # Tag scheme: <upstream APP_VERSION>-psi.<major>.<minor>, e.g. 1.2.6b1-psi.3.0.
 # Never "latest": every tag must stay runnable for rollback.
 #
+# The gate checks against upstream/dev by default. For a branch based on a
+# release tag, pass that tag: PSI_GUARD_BASE=v1.4.0 scripts/psi-deploy.sh build ...
+#
 # The compose project name stays "bambuddy" (this directory), so the data and
 # log volumes are the same ones production already uses.
 set -euo pipefail
@@ -49,7 +52,7 @@ case "$cmd" in
       echo "psi-deploy: working tree has uncommitted changes; commit first so the image matches a commit" >&2
       exit 1
     fi
-    scripts/psi-guard.sh --no-typecheck
+    scripts/psi-guard.sh --base "${PSI_GUARD_BASE:-upstream/dev}" --no-typecheck
     "${COMPOSE[@]}" build
     git tag -f "psi-release/$tag" HEAD
     echo "psi-deploy: built bambuddy-custom:$tag from $(git rev-parse --short HEAD) (tagged psi-release/$tag)"
